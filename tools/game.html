@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>فلابي السوبر | Criative</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:#0a0a1a;font-family:'Cairo',sans-serif}
+#gameContainer{position:relative;width:100%;height:100%;display:flex;justify-content:center;align-items:center}
+canvas{display:block;max-width:100%;max-height:100%;border-radius:12px;box-shadow:0 0 40px rgba(0,200,255,0.25)}
+#ui{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:16px}
+.scoreBox{text-align:center;color:#fff;text-shadow:0 0 12px #00e5ff,0 2px 4px #000;font-weight:900;font-size:clamp(28px,8vw,48px);letter-spacing:2px}
+.msg{text-align:center;color:#fff;background:rgba(0,20,40,0.75);backdrop-filter:blur(8px);padding:18px 28px;border-radius:16px;border:1px solid rgba(0,229,255,0.4);box-shadow:0 8px 32px rgba(0,0,0,0.5);max-width:90%;margin:0 auto;pointer-events:auto}
+.msg h1{font-size:clamp(22px,6vw,36px);margin-bottom:8px;background:linear-gradient(90deg,#00e5ff,#ff00aa);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.msg p{font-size:clamp(14px,3.5vw,18px);opacity:0.9;line-height:1.5}
+.btn{display:inline-block;margin-top:14px;padding:12px 32px;background:linear-gradient(135deg,#00c6ff,#0072ff);color:#fff;font-weight:700;font-size:18px;border:none;border-radius:50px;cursor:pointer;box-shadow:0 4px 20px rgba(0,150,255,0.5);transition:transform .15s,box-shadow .15s;pointer-events:auto}
+.btn:active{transform:scale(0.95)}
+.hidden{display:none!important}
+#fps{position:absolute;bottom:8px;left:12px;color:rgba(255,255,255,0.4);font-size:12px;font-family:monospace}
+</style>
+</head>
+<body>
+<div id="gameContainer">
+<canvas id="c"></canvas>
+<div id="ui">
+<div class="scoreBox" id="scoreDisplay">0</div>
+<div id="startMsg" class="msg">
+<h1>فلابي السوبر</h1>
+<p>اضغط أو انقر للتحليق<br>تجنب الأنابيب وامضِ أطول مسافة</p>
+<button class="btn" id="startBtn">ابدأ المغامرة</button>
+</div>
+<div id="gameOverMsg" class="msg hidden">
+<h1>انتهت الرحلة</h1>
+<p>نتيجتك: <span id="finalScore">0</span><br>الأفضل: <span id="bestScore">0</span></p>
+<button class="btn" id="restartBtn">إعادة المحاولة</button><p style="margin-top:14px;font-size:.8rem;opacity:.85">اللعبة من <b>Criative</b> — بنعمل لعبة أو أداة بتجمع عملاء لبراندك<br><a href="https://media4advertising-afk.github.io/criative/" target="_blank" rel="noopener" style="color:#7fe">شوف شغلنا</a></p>
+</div>
+</div>
+<div id="fps"></div>
+</div>
+<script>
+(() => {
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+const scoreDisplay = document.getElementById('scoreDisplay');
+const startMsg = document.getElementById('startMsg');
+const gameOverMsg = document.getElementById('gameOverMsg');
+const finalScoreEl = document.getElementById('finalScore');
+const bestScoreEl = document.getElementById('bestScore');
+const startBtn = document.getElementById('startBtn');
+const restartBtn = document.getElementById('restartBtn');
+const fpsEl = document.getElementById('fps');
+
+let W, H, scale;
+function resize() {
+  const maxW = Math.min(window.innerWidth, 480);
+  const maxH = Math.min(window.innerHeight, 720);
+  const ratio = 9 / 16;
+  if (maxW / maxH > ratio) {
+    H = maxH;
+    W = H * ratio;
+  } else {
+    W = maxW;
+    H = W / ratio;
+  }
+  canvas.width = W * devicePixelRatio;
+  canvas.height = H * devicePixelRatio;
+  canvas.style.width = W + 'px';
+  canvas.style.height = H + 'px';
+  ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+  scale = W / 360;
+}
+resize();
+window.addEventListener('resize', resize);
+
+const GRAVITY = 0.26 * scale;
+const FLAP = -8.8 * scale;
+const PIPE_GAP = 190 * scale;
+const PIPE_W = 58 * scale;
+const PIPE_SPEED = 1.95 * scale;
+const BIRD_R = 17 * scale;
+
+let state = 'start';
+let score = 0;
+let best = +localStorage.getItem('flappyAI_best') || 0;
+bestScoreEl.textContent = best;
+
+const bird = {
+  x: 0, y: 0, vy: 0, rot: 0,
+  frame: 0, wing: 0
+};
+
+let pipes = [];
+let particles = [];
+let bgStars = [];
+let clouds = [];
+let groundOffset = 0;
+let frameCount = 0;
+let lastTime = 0;
+let fps = 60;
+
+function initWorld() {
+  bird.x = W * 0.28;
+  bird.y = H * 0.42;
+  bird.vy = 0;
+  bird.rot = 0;
+  bird.frame = 0;
+  pipes = [];
+  particles = [];
+  score = 0;
+  scoreDisplay.textContent = '0';
+  groundOffset = 0;
+  for (let i = 0; i < 3; i++) spawnPipe(W + 100 + i * 250 * scale);
+}
+
+function spawnPipe(x) {
+  const minTop = 80 * scale;
+  const maxTop = H - PIPE_GAP - 130 * scale;
+  const topH = minTop + Math.random() * (maxTop - minTop);
+  pipes.push({
+    x, topH, passed: false,
+    hue: 180 + Math.random() * 60
+  });
+}
+
+function createStars() {
+  bgStars = [];
+  for (let i = 0; i < 80; i++) {
+    bgStars.push({
+      x: Math.random() * W,
+      y: Math.random() * H * 0.7,
+      r: Math.random() * 1.4 + 0.3,
+      a: Math.random() * 0.7 + 0.3,
+      s: Math.random() * 0.3 + 0.1
+    });
+  }
+}
+function createClouds() {
+  clouds = [];
+  for (let i = 0; i < 6; i++) {
+    clouds.push({
+      x: Math.random() * W * 1.5,
+      y: 40 + Math.random() * H * 0.35,
+      w: 60 + Math.random() * 80,
+      h: 22 + Math.random() * 18,
+      s: 0.15 + Math.random() * 0.25
+    });
+  }
+}
+createStars();
+createClouds();
+
+function flap() {
+  if (state === 'play') {
+    bird.vy = FLAP;
+    bird.wing = 8;
+    for (let i = 0; i < 6; i++) {
+      particles.push({
+        x: bird.x - 8, y: bird.y + 6,
+        vx: -1.5 - Math.random() * 2,
+        vy: (Math.random() - 0.5) * 3,
+        life: 20 + Math.random() * 15,
+        max: 35, r: 2 + Math.random() * 3,
+        col: `hsla(${190 + Math.random()*40},100%,70%,`
+      });
+    }
+  } else if (state === 'start') {
+    startGame();
+  }
+}
+
+function startGame() {
+  state = 'play';
+  startMsg.classList.add('hidden');
+  gameOverMsg.classList.add('hidden');
+  initWorld();
+}
+
+function endGame() {
+  state = 'over';
+  finalScoreEl.textContent = score;
+  if (score > best) {
+    best = score;
+    localStorage.setItem('flappyAI_best', best);
+  }
+  bestScoreEl.textContent = best;
+  gameOverMsg.classList.remove('hidden');
+  for (let i = 0; i < 18; i++) {
+    particles.push({
+      x: bird.x, y: bird.y,
+      vx: (Math.random() - 0.5) * 8,
+      vy: (Math.random() - 0.5) * 8,
+      life: 30 + Math.random() * 25,
+      max: 55, r: 3 + Math.random() * 4,
+      col: `hsla(${Math.random()*60},100%,65%,`
+    });
+  }
+}
+
+canvas.addEventListener('pointerdown', e => { e.preventDefault(); flap(); });
+window.addEventListener('keydown', e => {
+  if (e.code === 'Space' || e.code === 'ArrowUp') { e.preventDefault(); flap(); }
+});
+startBtn.addEventListener('click', startGame);
+restartBtn.addEventListener('click', startGame);
+
+function drawBackground() {
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#05051a');
+  g.addColorStop(0.45, '#0a1a3a');
+  g.addColorStop(0.75, '#132c4a');
+  g.addColorStop(1, '#1a3a2a');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+
+  for (const s of bgStars) {
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(200,230,255,${s.a * (0.6 + 0.4 * Math.sin(frameCount * 0.05 + s.x))})`;
+    ctx.fill();
+    s.x -= s.s;
+    if (s.x < -2) s.x = W + 2;
+  }
+
+  for (const c of clouds) {
+    ctx.save();
+    ctx.globalAlpha = 0.18;
+    const cg = ctx.createRadialGradient(c.x, c.y, 0, c.x, c.y, c.w);
+    cg.addColorStop(0, '#a0d8ff');
+    cg.addColorStop(1, 'transparent');
+    ctx.fillStyle = cg;
+    ctx.beginPath();
+    ctx.ellipse(c.x, c.y, c.w, c.h, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+    c.x -= c.s * (state === 'play' ? 1 : 0.3);
+    if (c.x < -c.w) c.x = W + c.w + Math.random() * 100;
+  }
+
+  const aurora = ctx.createLinearGradient(0, 0, W, H * 0.5);
+  aurora.addColorStop(0, 'rgba(0,255,200,0.03)');
+  aurora.addColorStop(0.5, 'rgba(100,50,255,0.05)');
+  aurora.addColorStop(1, 'rgba(0,150,255,0.03)');
+  ctx.fillStyle = aurora;
+  ctx.fillRect(0, 0, W, H * 0.6);
+}
+
+function drawGround() {
+  const gh = 78 * scale;
+  const gy = H - gh;
+  groundOffset = (groundOffset + (state === 'play' ? PIPE_SPEED : 0.4)) % (40 * scale);
+
+  const gg = ctx.createLinearGradient(0, gy, 0, H);
+  gg.addColorStop(0, '#1a4a2e');
+  gg.addColorStop(0.4, '#0f3020');
+  gg.addColorStop(1, '#0a1f14');
+  ctx.fillStyle = gg;
+  ctx.fillRect(0, gy, W, gh);
+
+  ctx.strokeStyle = 'rgba(0,255,150,0.15)';
+  ctx.lineWidth = 2;
+  for (let x = -groundOffset; x < W + 20; x += 40 * scale) {
+    ctx.beginPath();
+    ctx.moveTo(x, gy);
+    ctx.lineTo(x + 18 * scale, gy + 12 * scale);
+    ctx.lineTo(x + 36 * scale, gy);
+    ctx.stroke();
+  }
+
+  ctx.fillStyle = 'rgba(0,255,180,0.08)';
+  ctx.fillRect(0, gy, W, 4);
+}
+
+function drawPipe(p) {
+  const x = p.x;
+  const top = p.topH;
+  const gap = PIPE_GAP;
+  const botY = top + gap;
+  const w = PIPE_W;
+  const r = 10 * scale;
+
+  function pipeBody(y, h, flip) {
+    const grad = ctx.createLinearGradient(x, 0, x + w, 0);
+    grad.addColorStop(0, `hsl(${p.hue},70%,35%)`);
+    grad.addColorStop(0.3, `hsl(${p.hue},85%,55%)`);
+    grad.addColorStop(0.7, `hsl(${p.hue},75%,45%)`);
+    grad.addColorStop(1, `hsl(${p.hue},60%,28%)`);
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    if (flip) {
+      ctx.moveTo(x, y + h);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h);
+    } else {
+      ctx.moveTo(x, y);
+      ctx.lineTo(x, y + h - r);
+      ctx.quadraticCurveTo(x, y + h, x + r, y + h);
+      ctx.lineTo(x + w - r, y + h);
+      ctx.quadraticCurveTo(x + w, y + h, x + w, y + h - r);
+      ctx.lineTo(x + w, y);
+    }
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = `hsla(${p.hue},90%,70%,0.25)`;
+    ctx.fillRect(x + 6 * scale, y + (flip ? 8 : 4), 8 * scale, h - 12);
+
+    const capH = 22 * scale;
+    const capY = flip ? y : y + h - capH;
+    const capG = ctx.createLinearGradient(x - 6, 0, x + w + 6, 0);
+    capG.addColorStop(0, `hsl(${p.hue},80%,40%)`);
+    capG.addColorStop(0.5, `hsl(${p.hue},95%,60%)`);
+    capG.addColorStop(1, `hsl(${p.hue},70%,30%)`);
+    ctx.fillStyle = capG;
+    roundRect(x - 7 * scale, capY, w + 14 * scale, capH, 6 * scale);
+    ctx.fill();
+
+    ctx.strokeStyle = `hsla(${p.hue},100%,80%,0.3)`;
+    ctx.lineWidth = 2;
+    ctx.strokeRect(x - 5 * scale, capY + 3, w + 10 * scale, capH - 6);
+  }
+
+  pipeBody(0, top, true);
+  pipeBody(botY, H - botY - 78 * scale, false);
+}
+
+function roundRect(x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function drawBird() {
+  const { x, y, rot, wing } = bird;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(rot);
+
+  const wingAngle = wing > 0 ? -0.6 : Math.sin(frameCount * 0.25) * 0.35;
+  ctx.save();
+  ctx.rotate(wingAngle);
+  ctx.fillStyle = '#00e5ff';
+  ctx.beginPath();
+  ctx.ellipse(-4, 2, 14 * scale, 7 * scale, 0.2, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,0.4)';
+  ctx.beginPath();
+  ctx.ellipse(-2, 0, 8 * scale, 3.5 * scale, 0.2, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+
+  const bodyG = ctx.createRadialGradient(-4, -4, 2, 0, 0, BIRD_R * 1.3);
+  bodyG.addColorStop(0, '#e0f7ff');
+  bodyG.addColorStop(0.4, '#00c6ff');
+  bodyG.addColorStop(0.8, '#0077cc');
+  bodyG.addColorStop(1, '#003366');
+  ctx.fillStyle = bodyG;
+  ctx.beginPath();
+  ctx.ellipse(0, 0, BIRD_R * 1.05, BIRD_R * 0.9, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = 'rgba(255,255,255,0.35)';
+  ctx.beginPath();
+  ctx.ellipse(-5 * scale, -6 * scale, 8 * scale, 5 * scale, -0.4, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = '#fff';
+  ctx.beginPath();
+  ctx.arc(8 * scale, -5 * scale, 6.5 * scale, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#111';
+  ctx.beginPath();
+  ctx.arc(10 * scale, -5 * scale, 3.2 * scale, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#fff';
+  ctx.beginPath();
+  ctx.arc(11 * scale, -6.5 * scale, 1.3 * scale, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = '#ffaa00';
+  ctx.beginPath();
+  ctx.moveTo(14 * scale, 1 * scale);
+  ctx.lineTo(24 * scale, 4 * scale);
+  ctx.lineTo(14 * scale, 8 * scale);
+  ctx.closePath();
+  ctx.fill();
+  ctx.strokeStyle = '#cc7700';
+  ctx.lineWidth = 1.2;
+  ctx.stroke();
+
+  if (state === 'play' || state === 'start') {
+    ctx.strokeStyle = 'rgba(0,230,255,0.5)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(0, 0, BIRD_R * 1.35 + Math.sin(frameCount * 0.15) * 2, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+
+  ctx.restore();
+  if (bird.wing > 0) bird.wing--;
+}
+
+function drawParticles() {
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const p = particles[i];
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.08;
+    p.life--;
+    const a = Math.max(0, p.life / p.max);
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r * a, 0, Math.PI * 2);
+    ctx.fillStyle = p.col + a + ')';
+    ctx.fill();
+    if (p.life <= 0) particles.splice(i, 1);
+  }
+}
+
+function update(dt) {
+  if (state !== 'play') return;
+
+  bird.vy += GRAVITY;
+  bird.y += bird.vy;
+  bird.rot = Math.max(-0.6, Math.min(0.9, bird.vy * 0.06));
+
+  if (bird.y + BIRD_R > H - 78 * scale || bird.y - BIRD_R < 0) {
+    endGame();
+    return;
+  }
+
+  for (let i = pipes.length - 1; i >= 0; i--) {
+    const p = pipes[i];
+    p.x -= PIPE_SPEED;
+
+    if (!p.passed && p.x + PIPE_W < bird.x) {
+      p.passed = true;
+      score++;
+      scoreDisplay.textContent = score;
+    }
+
+    const bx = bird.x;
+    const by = bird.y;
+    const r = BIRD_R * 0.78;
+    if (bx + r > p.x && bx - r < p.x + PIPE_W) {
+      if (by - r < p.topH || by + r > p.topH + PIPE_GAP) {
+        endGame();
+        return;
+      }
+    }
+
+    if (p.x + PIPE_W < -20) {
+      pipes.splice(i, 1);
+      spawnPipe(pipes[pipes.length - 1].x + 250 * scale);
+    }
+  }
+}
+
+function loop(now) {
+  const dt = Math.min((now - lastTime) / 16.67, 2.5);
+  lastTime = now;
+  frameCount++;
+
+  if (frameCount % 15 === 0) {
+    fps = Math.round(1000 / (now - (loop.last || now) + 0.001));
+    loop.last = now;
+    fpsEl.textContent = fps + ' FPS';
+  }
+
+  drawBackground();
+  for (const p of pipes) drawPipe(p);
+  drawGround();
+  drawParticles();
+  drawBird();
+  update(dt);
+
+  if (state === 'start') {
+    bird.y = H * 0.42 + Math.sin(frameCount * 0.06) * 10;
+    bird.rot = Math.sin(frameCount * 0.06) * 0.15;
+  }
+
+  requestAnimationFrame(loop);
+}
+
+initWorld();
+requestAnimationFrame(loop);
+})();
+</script>
+
+<style>
+#crt-bar{position:fixed;bottom:0;left:0;right:0;z-index:99998;background:#111;color:#fff;font:600 13px/1.4 Cairo,Tahoma,sans-serif;padding:8px 12px;display:flex;gap:10px;align-items:center;justify-content:center;direction:rtl;border-top:1px solid #333}
+#crt-bar button{background:#f5b301;color:#111;border:0;border-radius:8px;padding:6px 12px;font:700 13px Cairo,Tahoma,sans-serif;cursor:pointer}
+#crt-m{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;direction:rtl;font-family:Cairo,Tahoma,sans-serif}
+#crt-m .b{background:#fff;color:#111;max-width:420px;width:92%;max-height:92vh;overflow:auto;border-radius:14px;padding:18px;line-height:1.7;font-size:14px}
+#crt-m h3{margin:0 0 6px;font-size:18px}#crt-m a.p{display:block;text-align:center;background:#0070ba;color:#fff;padding:10px;border-radius:8px;text-decoration:none;font-weight:700;margin:8px 0}
+#crt-m input{width:100%;box-sizing:border-box;padding:10px;border:1px solid #bbb;border-radius:8px;font-size:15px;direction:ltr;text-align:center}
+#crt-m button{margin-top:8px;padding:9px 14px;border:0;border-radius:8px;background:#111;color:#fff;font-weight:700;cursor:pointer}
+#crt-m small{color:#555;display:block;margin-top:8px}
+</style>
+<div id="crt-bar"><span id="crt-s"></span><button id="crt-b" type="button">ترقية Pro</button></div>
+<div id="crt-m"><div class="b"><h3>Pro: فلابي السوبر</h3>
+<div id="crt-why"></div>
+<p><b>الأسعار (دولار):</b> شهري $1 — سنوي $10 — كل الأدوات الأربعة: شهري $7 / سنوي $70.</p>
+<a class="p" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=media4advertising%40gmail.com&amp;amount=1&amp;currency_code=USD&amp;item_name=%D9%81%D9%84%D8%A7%D8%A8%D9%8A%20%D8%A7%D9%84%D8%B3%D9%88%D8%A8%D8%B1%20Pro%20%D8%B4%D9%87%D8%B1%D9%8A" target="_blank" rel="noopener">شهري: ادفع $1 عبر PayPal</a><a class="p" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=media4advertising%40gmail.com&amp;amount=10&amp;currency_code=USD&amp;item_name=%D9%81%D9%84%D8%A7%D8%A8%D9%8A%20%D8%A7%D9%84%D8%B3%D9%88%D8%A8%D8%B1%20Pro%20%D8%B3%D9%86%D9%88%D9%8A" target="_blank" rel="noopener">سنوي: ادفع $10 عبر PayPal</a><a class="p" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=media4advertising%40gmail.com&amp;amount=7&amp;currency_code=USD&amp;item_name=%D9%83%D9%84%20%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%20Criative%20Pro%20%D8%B4%D9%87%D8%B1%D9%8A" target="_blank" rel="noopener">كل الأدوات شهري: ادفع $7 عبر PayPal</a><a class="p" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=media4advertising%40gmail.com&amp;amount=70&amp;currency_code=USD&amp;item_name=%D9%83%D9%84%20%D8%A3%D8%AF%D9%88%D8%A7%D8%AA%20Criative%20Pro%20%D8%B3%D9%86%D9%88%D9%8A" target="_blank" rel="noopener">كل الأدوات سنوي: ادفع $70 عبر PayPal</a>
+<p>بعد الدفع ابعت إيصال الدفع واسم الأداة وخطة (شهري/سنوي) على <a href="https://wa.me/201093022722" target="_blank" rel="noopener">واتساب 01093022722</a>. هيرجعلك كود ترخيص.</p>
+<input id="crt-i" placeholder="CRT-M-XXXX-XXXX-XXXX" autocomplete="off"><div id="crt-e" style="color:#b00;min-height:20px"></div>
+<button id="crt-a" type="button">تفعيل الكود</button> <button id="crt-c" type="button" style="background:#999">إغلاق</button>
+<small>ملاحظة صريحة: النسخة المجانية شغالة بحدود. القفل بيتحقق جوا المتصفح (الصفحة مستضافة ثابتة)، فهو ترخيص بكود مقابل الدفع مش حماية مطلقة. الكود بيشتغل على جهازك وبينتهي بعد المدة (٣١ يوم شهري / ٣٦٦ يوم سنوي من التفعيل).</small></div></div>
+<script>
+(function(){
+var HS={"65eee78538fa4287f830c00c": "M", "6438c8f3f3266df6ead711ad": "M", "dd838b3488c90cc12494659d": "M", "fa5fd5cbab52f910deb4a1d9": "M", "07568183b529abcf099596b3": "M", "4ee26a1011307c11ecd68cfb": "M", "e4be340750c0dd67510bf42e": "M", "64d0bd95609d50da9284d43d": "M", "54a39d46900325ce07c012e0": "M", "c4834997fe24ea8e4c2f0483": "M", "6c84426f238eb58236193aa1": "M", "fc2ba7d02ad33c8ccf903aae": "M", "5b82b7816bea9ad675a9d74d": "M", "1b36e676bdde26aa6b86e2ab": "M", "e08e19a7dc4d4a6358302e72": "M", "87d34b394d5cb5810840989c": "M", "da599504cd51d374695e583d": "M", "0cadffdfa5b9477986f9e4c1": "M", "f37f03d3e6fc21dcd2295e27": "M", "42bf81ddb869d785178f44f8": "M", "5ebca45590f2fd6d0e042fa7": "Y", "328eb3b52b60b81705e055f8": "Y", "93d15f603c45afe44111b20f": "Y", "01aeac2e7688918b0ca855be": "Y", "995b2a5642892224a0a708bc": "Y", "4169125bd4f1401399d73301": "M", "b8229d4e7f36a3a7eac8d252": "M", "f490d0cc1561b8b01f7c8639": "M", "1cb2a2e35ef591faa3fdb9e7": "M", "157a0439fb14254703652711": "M", "169af0e84aac82395b0d899c": "M", "eaea74028543a55f33c0f750": "M", "4b036d5e566e32ba4b998918": "M", "ff7f7d0a7668d77edfdc85ff": "M", "e0ec7977684f262a3736fe07": "M", "34ad8fcdcd9b555b87bee58c": "M", "b31a7b116174af506f813348": "M", "a047143f02e2d04fe7a6cf9d": "M", "fbf8ccf5e621e4b6a565b785": "M", "c23356daa5df8d8f12479412": "M", "52046446ca54bf57e51d3c01": "M", "143a471eac25d30c29165c24": "M", "5de7c8f2c92651a76c3133b4": "M", "1464bdea0c92c3c9b99d5f55": "M", "75b7c1808f0542a0b71c938c": "M", "01e7b0124d380234ef8ce6b7": "Y", "43433a978a69891f1cbaa166": "Y", "8edb6d04aeb8b9f38ea7df63": "Y", "9b3d9427c205c71a78291fea": "Y", "77fc03f9f9c2887496993919": "Y"},PROD="game";
+function r(x,n){return(x>>>n)|(x<<(32-n))}
+function sha(s){var m=unescape(encodeURIComponent(s)),K=[],H=[1779033703,3144134277,1013904242,2773480762,1359893119,2600822924,528734635,1541459225],i,j,w=[],l=m.length,b=[];
+var p=[2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97,101,103,107,109,113,127,131,137,139,149,151,157,163,167,173,179,181,191,193,197,199,211,223,227,229,233,239,241,251,257,263,269,271,277,281,283,293,307,311];
+for(i=0;i<64;i++)K[i]=(Math.pow(p[i],1/3)%1)*4294967296|0;
+for(i=0;i<l;i++)b[i>>2]|=m.charCodeAt(i)<<(24-(i%4)*8);b[l>>2]|=128<<(24-(l%4)*8);b[(((l+8)>>6)+1)*16-1]=l*8;
+for(j=0;j<b.length;j+=16){var a=H.slice(0),t;for(i=0;i<64;i++){if(i<16)w[i]=b[j+i]|0;else{var x=w[i-15],y=w[i-2];w[i]=(w[i-16]+(r(x,7)^r(x,18)^(x>>>3))+w[i-7]+(r(y,17)^r(y,19)^(y>>>10)))|0}
+var t1=(a[7]+(r(a[4],6)^r(a[4],11)^r(a[4],25))+((a[4]&a[5])^(~a[4]&a[6]))+K[i]+w[i])|0,t2=((r(a[0],2)^r(a[0],13)^r(a[0],22))+((a[0]&a[1])^(a[0]&a[2])^(a[1]&a[2])))|0;
+a=[(t1+t2)|0,a[0],a[1],a[2],(a[3]+t1)|0,a[4],a[5],a[6]]}
+for(i=0;i<8;i++)H[i]=(H[i]+a[i])|0}
+return H.map(function(v){return('00000000'+(v>>>0).toString(16)).slice(-8)}).join('')}
+function load(){try{return JSON.parse(localStorage.getItem('crt_lic')||'null')}catch(e){return null}}
+function pro(){var l=load();if(!l)return false;var d=(l.k==='Y'?366:31)*864e5;return Date.now()-l.t<d&&HS[l.h]===l.k}
+function ui(){var s=document.getElementById('crt-s'),l=load();
+if(pro()){var d=Math.ceil(((l.k==='Y'?366:31)*864e5-(Date.now()-l.t))/864e5);s.textContent='Pro شغال — باقي '+d+' يوم';document.getElementById('crt-b').textContent='تفاصيل'}
+else s.textContent='النسخة المجانية (بحدود)'}
+function open(why){document.getElementById('crt-why').innerHTML=why||'';document.getElementById('crt-m').style.display='flex'}
+document.getElementById('crt-b').onclick=function(){open('')};
+document.getElementById('crt-c').onclick=function(){document.getElementById('crt-m').style.display='none'};
+document.getElementById('crt-a').onclick=function(){var c=document.getElementById('crt-i').value.trim().toUpperCase().replace(/\s+/g,''),hh=sha(c).slice(0,24),e=document.getElementById('crt-e');
+if(HS[hh]){localStorage.setItem('crt_lic',JSON.stringify({h:hh,k:HS[hh],t:Date.now()}));e.style.color='#080';e.textContent='تم التفعيل';ui();setTimeout(function(){document.getElementById('crt-m').style.display='none'},900)}else{e.style.color='#b00';e.textContent='الكود مش صحيح لهذه الأداة'}};
+window.CRT={pro:pro,gate:function(why){if(pro())return true;open(why);return false},ui:ui,sha:sha};
+ui();
+})();
+</script><script>(function(){function k(){return 'crt_plays_'+new Date().toDateString()}function gate(e){if(CRT.pro())return;var n=+localStorage.getItem(k())||0;if(n>=5){e.stopImmediatePropagation();e.preventDefault();CRT.gate('خلصت ٥ لعبات النهارده في النسخة المجانية. الـPro لعب بدون حد.')}else localStorage.setItem(k(),n+1)}['startBtn','restartBtn'].forEach(function(i){document.getElementById(i).addEventListener('click',gate,true)})})();</script></body>
+</html>
