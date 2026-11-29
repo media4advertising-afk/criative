@@ -539,5 +539,5 @@ if(HS[hh]){localStorage.setItem('crt_lic',JSON.stringify({h:hh,k:HS[hh],t:Date.n
 window.CRT={pro:pro,gate:function(why){if(pro())return true;open(why);return false},ui:ui,sha:sha};
 ui();
 })();
-</script><script>(function(){function k(){return 'crt_plays_'+new Date().toDateString()}function gate(e){if(CRT.pro())return;var n=+localStorage.getItem(k())||0;if(n>=5){e.stopImmediatePropagation();e.preventDefault();CRT.gate('خلصت ٥ لعبات النهارده في النسخة المجانية. الـPro لعب بدون حد.')}else localStorage.setItem(k(),n+1)}['startBtn','restartBtn'].forEach(function(i){document.getElementById(i).addEventListener('click',gate,true)})})();</script></body>
+</script><script>(function(){function k(){return 'crt_plays_'+new Date().toDateString()}function gate(e){if(CRT.pro())return;var n=+localStorage.getItem(k())||0;if(n>=5){e.stopImmediatePropagation();e.preventDefault();CRT.gate('خلصت ٥ لعبات النهارده في النسخة المجانية. الـPro لعب بدون حد.')}else localStorage.setItem(k(),n+1)}['startBtn','restartBtn'].forEach(function(i){document.getElementById(i).addEventListener('click',gate,true)})})();</script><script>(function(){try{var k="cv-game";if(sessionStorage.getItem(k)){return}sessionStorage.setItem(k,"1")}catch(e){}fetch("https://abacus.jasoncameron.dev/hit/criative-m4a/game",{mode:"cors",cache:"no-store"}).catch(function(){})})();</script></body>
 </html>
