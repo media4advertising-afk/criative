@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Short-form vertical edits | Criative Media</title>
+<meta name="description" content="Three vertical short-form edits cut by Criative Media.">
+<style>
+  :root{
+    --bg:#141110; --card:#1d1917; --line:#2e2825;
+    --ink:#f6f2ef; --muted:#b6aaa2; --accent:#e36d42;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1040px;margin:0 auto;padding:28px 20px 56px}
+  header{border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:28px}
+  .brand{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  h1{font-size:clamp(24px,4vw,36px);line-height:1.15;margin:12px 0 10px;font-weight:700}
+  .sub{color:var(--muted);font-size:16px;line-height:1.55;margin:0;max-width:60ch}
+  .grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  video{display:block;width:100%;aspect-ratio:9/16;background:#000;object-fit:cover}
+  figcaption{padding:14px 16px 16px}
+  figcaption b{display:block;font-size:15px;margin-bottom:4px}
+  figcaption span{color:var(--muted);font-size:13.5px;line-height:1.5}
+  footer{margin-top:34px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px;line-height:1.6}
+  footer a{color:var(--accent);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">Criative Media</div>
+    <h1>Short-form vertical edits, cut to post</h1>
+    <p class="sub">Three 30-second cuts from long-form footage: hook in the first second, burned-in captions, sound cleaned, framed for Reels, Shorts and TikTok. Play any of them below.</p>
+  </header>
+
+  <div class="grid">
+    <figure>
+      <video controls playsinline preload="metadata" src="clip-a.mp4"></video>
+      <figcaption><b>Clip 1 - the hook</b><span>Cold open, punch-in on the first line, captions locked to speech.</span></figcaption>
+    </figure>
+    <figure>
+      <video controls playsinline preload="metadata" src="clip-b.mp4"></video>
+      <figcaption><b>Clip 2 - the story beat</b><span>Beat-matched cuts, slow push on the payoff, room tone kept under the voice.</span></figcaption>
+    </figure>
+    <figure>
+      <video controls playsinline preload="metadata" src="clip-c.mp4"></video>
+      <figcaption><b>Clip 3 - the close</b><span>Trimmed to the line that lands, clean end card, no dead air.</span></figcaption>
+    </figure>
+  </div>
+
+  <footer>
+    Cut by Criative Media. Editing for podcasts, coaches and personal brands.<br>
+    Cairo, Egypt. <a href="mailto:criative.media@outlook.com">criative.media@outlook.com</a>
+  </footer>
+</div>
+</body>
+</html>
