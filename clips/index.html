@@ -3,61 +3,134 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Short-form vertical edits | Criative Media</title>
-<meta name="description" content="Three vertical short-form edits cut by Criative Media.">
+<title>Three vertical clips — Criative Media</title>
+<meta name="description" content="Three vertical clips cut from a short film: 1080 x 1920, captions burned in, a hook in the first second.">
+<link rel="icon" href="data:,">
 <style>
-  :root{
-    --bg:#141110; --card:#1d1917; --line:#2e2825;
-    --ink:#f6f2ef; --muted:#b6aaa2; --accent:#e36d42;
+  :root {
+    --ink: #4d3533;
+    --ink-2: rgba(77, 53, 51, 0.7);
+    --ink-3: rgba(77, 53, 51, 0.5);
+    --page: #fdfcfb;
+    --muted: #f6f2ef;
+    --line: rgba(77, 53, 51, 0.12);
+    --accent: #c95f5b;
   }
-  *{box-sizing:border-box}
-  body{
-    margin:0;background:var(--bg);color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    -webkit-font-smoothing:antialiased;
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--page); color: var(--ink); }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-text-size-adjust: 100%;
   }
-  .wrap{max-width:1040px;margin:0 auto;padding:28px 20px 56px}
-  header{border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:28px}
-  .brand{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700}
-  h1{font-size:clamp(24px,4vw,36px);line-height:1.15;margin:12px 0 10px;font-weight:700}
-  .sub{color:var(--muted);font-size:16px;line-height:1.55;margin:0;max-width:60ch}
-  .grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-  figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-  video{display:block;width:100%;aspect-ratio:9/16;background:#000;object-fit:cover}
-  figcaption{padding:14px 16px 16px}
-  figcaption b{display:block;font-size:15px;margin-bottom:4px}
-  figcaption span{color:var(--muted);font-size:13.5px;line-height:1.5}
-  footer{margin-top:34px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px;line-height:1.6}
-  footer a{color:var(--accent);text-decoration:none}
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 28px 20px 64px; }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; font-size: 13px;
+    color: var(--ink-2); text-decoration: none;
+  }
+  .brand .mark {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--ink); color: var(--page);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 13px; letter-spacing: 0; font-weight: 700;
+  }
+  h1 {
+    font-size: clamp(28px, 7vw, 44px);
+    line-height: 1.1; letter-spacing: -0.01em; margin: 26px 0 10px;
+  }
+  .fact { font-size: 14px; color: var(--ink-3); margin: 0 0 14px; }
+  .intro { font-size: 18px; color: var(--ink-2); margin: 0 0 30px; max-width: 40ch; }
+  h2 {
+    font-size: 13px; text-transform: uppercase; letter-spacing: 0.12em;
+    color: var(--ink-3); font-weight: 600; margin: 44px 0 14px;
+  }
+  .clips { display: grid; gap: 26px; grid-template-columns: 1fr; }
+  figure { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+  video {
+    display: block; width: 100%; max-width: 380px; margin: 0 auto;
+    aspect-ratio: 9 / 16; background: #111; border-radius: 22px;
+    object-fit: cover; box-shadow: 0 2px 10px rgba(77, 53, 51, 0.14);
+  }
+  figcaption { font-size: 14px; color: var(--ink-2); max-width: 380px; margin: 0 auto; width: 100%; }
+  figcaption b { color: var(--ink); font-weight: 600; }
+  dl { display: grid; gap: 0; margin: 0; border-top: 1px solid var(--line); }
+  .row {
+    display: grid; grid-template-columns: 34% 1fr; gap: 12px;
+    padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 16px;
+  }
+  .row dt { color: var(--ink-3); margin: 0; }
+  .row dd { margin: 0; }
+  p { margin: 0 0 14px; }
+  a { color: var(--ink); }
+  .contact { background: var(--muted); border-radius: 16px; padding: 20px; margin-top: 18px; }
+  .contact p:last-child { margin-bottom: 0; }
+  .email { font-weight: 600; word-break: break-word; }
+  footer { margin-top: 46px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-3); }
+  @media (min-width: 760px) {
+    .clips { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    video { max-width: none; }
+    figcaption { max-width: none; }
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <div class="brand">Criative Media</div>
-    <h1>Short-form vertical edits, cut to post</h1>
-    <p class="sub">Three 30-second cuts from long-form footage: hook in the first second, burned-in captions, sound cleaned, framed for Reels, Shorts and TikTok. Play any of them below.</p>
-  </header>
 
-  <div class="grid">
+  <a class="brand" href="../"><span class="mark">C</span> Criative Media</a>
+
+  <h1>Three vertical clips from a short film</h1>
+  <p class="fact">32 seconds each &middot; 1080 &times; 1920 &middot; captions burned in</p>
+  <p class="intro">Cut from a short film I made. Vertical, captions burned in, a hook in the first second, files ready to post.</p>
+
+  <h2>The samples</h2>
+  <div class="clips">
     <figure>
-      <video controls playsinline preload="metadata" src="clip-a.mp4"></video>
-      <figcaption><b>Clip 1 - the hook</b><span>Cold open, punch-in on the first line, captions locked to speech.</span></figcaption>
+      <video controls playsinline preload="none" poster="poster-a.jpg" width="1080" height="1920">
+        <source src="clip-a.mp4" type="video/mp4">
+        Your browser cannot play this clip. <a href="clip-a.mp4">Download clip 1</a>.
+      </video>
+      <figcaption><b>Clip 1</b> &mdash; the bag of money, cut on the line.</figcaption>
     </figure>
     <figure>
-      <video controls playsinline preload="metadata" src="clip-b.mp4"></video>
-      <figcaption><b>Clip 2 - the story beat</b><span>Beat-matched cuts, slow push on the payoff, room tone kept under the voice.</span></figcaption>
+      <video controls playsinline preload="none" poster="poster-b.jpg" width="1080" height="1920">
+        <source src="clip-b.mp4" type="video/mp4">
+        Your browser cannot play this clip. <a href="clip-b.mp4">Download clip 2</a>.
+      </video>
+      <figcaption><b>Clip 2</b> &mdash; a close-up held to the end of the sentence.</figcaption>
     </figure>
     <figure>
-      <video controls playsinline preload="metadata" src="clip-c.mp4"></video>
-      <figcaption><b>Clip 3 - the close</b><span>Trimmed to the line that lands, clean end card, no dead air.</span></figcaption>
+      <video controls playsinline preload="none" poster="poster-c.jpg" width="1080" height="1920">
+        <source src="clip-c.mp4" type="video/mp4">
+        Your browser cannot play this clip. <a href="clip-c.mp4">Download clip 3</a>.
+      </video>
+      <figcaption><b>Clip 3</b> &mdash; three people in the room, cut to the hands.</figcaption>
     </figure>
   </div>
 
-  <footer>
-    Cut by Criative Media. Editing for podcasts, coaches and personal brands.<br>
-    Cairo, Egypt. <a href="mailto:criative.media@outlook.com">criative.media@outlook.com</a>
-  </footer>
+  <h2>What you get</h2>
+  <dl>
+    <div class="row"><dt>Format</dt><dd>1080 &times; 1920, vertical</dd></div>
+    <div class="row"><dt>Length</dt><dd>32 seconds here; 15 to 90 seconds on request</dd></div>
+    <div class="row"><dt>Captions</dt><dd>Burned in and styled per clip, one or two languages</dd></div>
+    <div class="row"><dt>Hook</dt><dd>A line of text in the first second</dd></div>
+    <div class="row"><dt>Turnaround</dt><dd>48 hours per clip</dd></div>
+    <div class="row"><dt>Delivery</dt><dd>MP4, ready to post</dd></div>
+  </dl>
+
+  <h2>Working together</h2>
+  <p>You send the episode or the raw footage, plus the style you want. I send back the cut clips with captions, ready to post. I take two to four clips a week.</p>
+  <p>The three clips here carry Arabic dialogue with English captions burned in, cut from <em>أنا الشر</em>, a short film I made.</p>
+
+  <h2>Get clips cut from your own footage</h2>
+  <div class="contact">
+    <p>Email <span class="email">criative.media@outlook.com</span> with a link to the episode and the look you want. I will cut one clip from it so you can judge the work on your own footage.</p>
+    <p>WhatsApp <a href="tel:+201093022722">+20 109 302 2722</a></p>
+  </div>
+
+  <footer>Samples cut 8 December 2026. They are my own work, not client work. &copy; Criative Media</footer>
+
 </div>
 </body>
 </html>
