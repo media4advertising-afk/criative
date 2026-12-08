@@ -9,69 +9,78 @@
 <style>
   :root {
     --ink: #4d3533;
-    --ink-2: rgba(77, 53, 51, 0.7);
+    --ink-2: rgba(77, 53, 51, 0.72);
     --ink-3: rgba(77, 53, 51, 0.5);
     --page: #fdfcfb;
     --muted: #f6f2ef;
     --line: rgba(77, 53, 51, 0.12);
-    --accent: #c95f5b;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; background: var(--page); color: var(--ink); }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-    font-size: 17px;
-    line-height: 1.55;
+    font-size: 16px;
+    line-height: 1.5;
     -webkit-text-size-adjust: 100%;
   }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 28px 20px 64px; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 16px 14px 40px; }
   .brand {
-    display: flex; align-items: center; gap: 10px;
-    font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; font-size: 13px;
+    display: flex; align-items: center; gap: 8px;
+    font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; font-size: 11px;
     color: var(--ink-2); text-decoration: none;
   }
   .brand .mark {
-    width: 26px; height: 26px; border-radius: 50%;
+    width: 22px; height: 22px; border-radius: 50%;
     background: var(--ink); color: var(--page);
     display: inline-flex; align-items: center; justify-content: center;
-    font-size: 13px; letter-spacing: 0; font-weight: 700;
+    font-size: 11px; letter-spacing: 0; font-weight: 700;
   }
-  h1 {
-    font-size: clamp(28px, 7vw, 44px);
-    line-height: 1.1; letter-spacing: -0.01em; margin: 26px 0 10px;
-  }
-  .fact { font-size: 14px; color: var(--ink-3); margin: 0 0 14px; }
-  .intro { font-size: 18px; color: var(--ink-2); margin: 0 0 30px; max-width: 40ch; }
+  h1 { font-size: 24px; line-height: 1.15; letter-spacing: -0.01em; margin: 14px 0 6px; }
+  .fact { font-size: 12.5px; color: var(--ink-3); margin: 0 0 8px; }
+  .intro { font-size: 15px; color: var(--ink-2); margin: 0 0 16px; }
   h2 {
-    font-size: 13px; text-transform: uppercase; letter-spacing: 0.12em;
-    color: var(--ink-3); font-weight: 600; margin: 44px 0 14px;
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em;
+    color: var(--ink-3); font-weight: 600; margin: 22px 0 8px;
   }
-  .clips { display: grid; gap: 26px; grid-template-columns: 1fr; }
-  figure { margin: 0; display: flex; flex-direction: column; gap: 10px; }
-  video {
-    display: block; width: 100%; max-width: 380px; margin: 0 auto;
-    aspect-ratio: 9 / 16; background: #111; border-radius: 22px;
-    object-fit: cover; box-shadow: 0 2px 10px rgba(77, 53, 51, 0.14);
+  .clips { display: grid; gap: 10px 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card { margin: 0; display: flex; flex-direction: column; gap: 5px; cursor: pointer; }
+  .card video {
+    display: block; width: 100%; aspect-ratio: 9 / 16; background: #111;
+    border-radius: 12px; object-fit: cover;
   }
-  figcaption { font-size: 14px; color: var(--ink-2); max-width: 380px; margin: 0 auto; width: 100%; }
-  figcaption b { color: var(--ink); font-weight: 600; }
-  dl { display: grid; gap: 0; margin: 0; border-top: 1px solid var(--line); }
+  .card figcaption { font-size: 11.5px; line-height: 1.35; color: var(--ink-2); }
+  .card figcaption b { color: var(--ink); font-weight: 600; }
+  .card.open { grid-column: 1 / -1; }
+  .card.open video { max-width: 330px; margin: 0 auto; border-radius: 16px; }
+  .card.open figcaption { max-width: 330px; margin: 0 auto; width: 100%; }
+  .contact {
+    background: var(--muted); border-radius: 12px; padding: 14px; margin-top: 16px; font-size: 14.5px;
+  }
+  .contact p { margin: 0 0 6px; }
+  .contact p:last-child { margin: 0; }
+  .contact .email { font-weight: 600; }
+  .rows { border-top: 1px solid var(--line); }
   .row {
-    display: grid; grid-template-columns: 34% 1fr; gap: 12px;
-    padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 16px;
+    display: grid; grid-template-columns: 40% 1fr; gap: 10px;
+    padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px;
   }
   .row dt { color: var(--ink-3); margin: 0; }
   .row dd { margin: 0; }
-  p { margin: 0 0 14px; }
+  p { margin: 0 0 10px; }
+  .body p { font-size: 15px; color: var(--ink-2); }
   a { color: var(--ink); }
-  .contact { background: var(--muted); border-radius: 16px; padding: 20px; margin-top: 18px; }
-  .contact p:last-child { margin-bottom: 0; }
-  .email { font-weight: 600; word-break: break-word; }
-  footer { margin-top: 46px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-3); }
-  @media (min-width: 760px) {
-    .clips { grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    video { max-width: none; }
-    figcaption { max-width: none; }
+  footer { margin-top: 24px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12px; color: var(--ink-3); }
+  @media (min-width: 700px) {
+    .wrap { padding: 28px 20px 56px; }
+    h1 { font-size: 38px; margin: 20px 0 8px; }
+    .intro { font-size: 18px; }
+    .clips { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .card figcaption { font-size: 13px; }
+    .card.open { grid-column: auto; }
+    .card.open video { max-width: none; }
+    .card.open figcaption { max-width: none; }
+    .row { font-size: 16px; }
+    .body p { font-size: 17px; }
   }
 </style>
 </head>
@@ -82,35 +91,40 @@
 
   <h1>Three vertical clips from a short film</h1>
   <p class="fact">32 seconds each &middot; 1080 &times; 1920 &middot; captions burned in</p>
-  <p class="intro">Cut from a short film I made. Vertical, captions burned in, a hook in the first second, files ready to post.</p>
+  <p class="intro">Cut from a short film I made. Vertical, captions burned in, a hook in the first second. Tap a clip to play it larger.</p>
 
   <h2>The samples</h2>
   <div class="clips">
-    <figure>
+    <figure class="card">
       <video controls playsinline preload="none" poster="poster-a.jpg" width="1080" height="1920">
         <source src="clip-a.mp4" type="video/mp4">
-        Your browser cannot play this clip. <a href="clip-a.mp4">Download clip 1</a>.
+        <a href="clip-a.mp4">Download clip 1</a>
       </video>
       <figcaption><b>Clip 1</b> &mdash; the bag of money, cut on the line.</figcaption>
     </figure>
-    <figure>
+    <figure class="card">
       <video controls playsinline preload="none" poster="poster-b.jpg" width="1080" height="1920">
         <source src="clip-b.mp4" type="video/mp4">
-        Your browser cannot play this clip. <a href="clip-b.mp4">Download clip 2</a>.
+        <a href="clip-b.mp4">Download clip 2</a>
       </video>
       <figcaption><b>Clip 2</b> &mdash; a close-up held to the end of the sentence.</figcaption>
     </figure>
-    <figure>
+    <figure class="card">
       <video controls playsinline preload="none" poster="poster-c.jpg" width="1080" height="1920">
         <source src="clip-c.mp4" type="video/mp4">
-        Your browser cannot play this clip. <a href="clip-c.mp4">Download clip 3</a>.
+        <a href="clip-c.mp4">Download clip 3</a>
       </video>
       <figcaption><b>Clip 3</b> &mdash; three people in the room, cut to the hands.</figcaption>
     </figure>
   </div>
 
+  <div class="contact">
+    <p>Want clips cut from your own footage? Email <span class="email">criative.media@outlook.com</span> with a link to the episode and the look you want. I will cut one clip from it so you can judge the work on your own footage.</p>
+    <p>WhatsApp <a href="tel:+201093022722">+20 109 302 2722</a></p>
+  </div>
+
   <h2>What you get</h2>
-  <dl>
+  <dl class="rows">
     <div class="row"><dt>Format</dt><dd>1080 &times; 1920, vertical</dd></div>
     <div class="row"><dt>Length</dt><dd>32 seconds here; 15 to 90 seconds on request</dd></div>
     <div class="row"><dt>Captions</dt><dd>Burned in and styled per clip, one or two languages</dd></div>
@@ -120,17 +134,39 @@
   </dl>
 
   <h2>Working together</h2>
-  <p>You send the episode or the raw footage, plus the style you want. I send back the cut clips with captions, ready to post. I take two to four clips a week.</p>
-  <p>The three clips here carry Arabic dialogue with English captions burned in, cut from <em>أنا الشر</em>, a short film I made.</p>
-
-  <h2>Get clips cut from your own footage</h2>
-  <div class="contact">
-    <p>Email <span class="email">criative.media@outlook.com</span> with a link to the episode and the look you want. I will cut one clip from it so you can judge the work on your own footage.</p>
-    <p>WhatsApp <a href="tel:+201093022722">+20 109 302 2722</a></p>
+  <div class="body">
+    <p>You send the episode or the raw footage, plus the style you want. I send back the cut clips with captions, ready to post. I take two to four clips a week.</p>
+    <p>The three clips here carry Arabic dialogue with English captions burned in, cut from <em>أنا الشر</em>, a short film I made.</p>
   </div>
 
   <footer>Samples cut 8 December 2026. They are my own work, not client work. &copy; Criative Media</footer>
 
 </div>
+<script>
+  (function () {
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+    cards.forEach(function (card) {
+      card.addEventListener('click', function () {
+        var video = card.querySelector('video');
+        var isOpen = card.classList.contains('open');
+        cards.forEach(function (other) {
+          if (other === card) return;
+          other.classList.remove('open');
+          var v = other.querySelector('video');
+          if (v && !v.paused) v.pause();
+        });
+        if (isOpen) {
+          card.classList.remove('open');
+          video.pause();
+          return;
+        }
+        card.classList.add('open');
+        card.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        var p = video.play();
+        if (p && p.catch) p.catch(function () {});
+      });
+    });
+  })();
+</script>
 </body>
 </html>
