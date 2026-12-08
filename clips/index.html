@@ -2,171 +2,133 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Three vertical clips — Criative Media</title>
-<meta name="description" content="Three vertical clips cut from a short film: 1080 x 1920, captions burned in, a hook in the first second.">
-<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Criative Media — vertical edits</title>
+<meta name="description" content="Three vertical short-form edits, cut by Criative Media, Cairo.">
 <style>
-  :root {
-    --ink: #4d3533;
-    --ink-2: rgba(77, 53, 51, 0.72);
-    --ink-3: rgba(77, 53, 51, 0.5);
-    --page: #fdfcfb;
-    --muted: #f6f2ef;
-    --line: rgba(77, 53, 51, 0.12);
+  :root{
+    --ink:#f4efe9; --dim:#9b9089; --line:rgba(244,239,233,.14);
+    --bg:#0a0908; --accent:#e0a75f;
   }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; background: var(--page); color: var(--ink); }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-    font-size: 16px;
-    line-height: 1.5;
-    -webkit-text-size-adjust: 100%;
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--ink);
+    font-family:"Helvetica Neue",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden}
+  .shell{max-width:1180px;margin:0 auto;padding:0 22px}
+  header{padding:26px 0 0}
+  .top{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+  .mark{display:flex;align-items:center;gap:10px}
+  .dot{width:22px;height:22px;border-radius:50%;background:var(--accent);color:#120d08;
+    display:grid;place-items:center;font-size:12px;font-weight:800}
+  .brand{font-size:11.5px;letter-spacing:.26em;text-transform:uppercase;font-weight:700}
+  .meta{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+  .hero{padding:54px 0 44px}
+  h1{font-size:clamp(34px,9.2vw,68px);line-height:.98;letter-spacing:-.035em;font-weight:800;max-width:16ch}
+  h1 em{font-style:normal;color:var(--accent)}
+  .lede{margin-top:22px;color:var(--dim);font-size:16.5px;line-height:1.55;max-width:44ch}
+  .facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .chip{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);
+    border:1px solid var(--line);border-radius:100px;padding:7px 13px}
+  .clips{padding-bottom:20px}
+  figure{margin:0 0 64px}
+  @media (max-width:819px){
+    .frame{margin-left:-22px;margin-right:-22px;width:calc(100% + 44px);border-radius:0}
+    figcaption{padding:0 22px}
+    .lede{font-size:17.5px;color:#b8ada4;font-weight:500}
+    .chip{font-size:12px;padding:8px 14px;color:#c3b8ae}
   }
-  .wrap { max-width: 1000px; margin: 0 auto; padding: 16px 14px 40px; }
-  .brand {
-    display: flex; align-items: center; gap: 8px;
-    font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; font-size: 11px;
-    color: var(--ink-2); text-decoration: none;
-  }
-  .brand .mark {
-    width: 22px; height: 22px; border-radius: 50%;
-    background: var(--ink); color: var(--page);
-    display: inline-flex; align-items: center; justify-content: center;
-    font-size: 11px; letter-spacing: 0; font-weight: 700;
-  }
-  h1 { font-size: 24px; line-height: 1.15; letter-spacing: -0.01em; margin: 14px 0 6px; }
-  .fact { font-size: 12.5px; color: var(--ink-3); margin: 0 0 8px; }
-  .intro { font-size: 15px; color: var(--ink-2); margin: 0 0 16px; }
-  h2 {
-    font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em;
-    color: var(--ink-3); font-weight: 600; margin: 22px 0 8px;
-  }
-  .clips { display: grid; gap: 10px 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .card { margin: 0; display: flex; flex-direction: column; gap: 5px; cursor: pointer; }
-  .card video {
-    display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; background: #111;
-    border-radius: 12px; object-fit: cover;
-  }
-  .card figcaption { font-size: 11.5px; line-height: 1.35; color: var(--ink-2); }
-  .card figcaption b { color: var(--ink); font-weight: 600; }
-  .card.open { grid-column: 1 / -1; }
-  .card.open video { max-width: 330px; margin: 0 auto; border-radius: 16px; }
-  .card.open figcaption { max-width: 330px; margin: 0 auto; width: 100%; }
-  .contact {
-    background: var(--muted); border-radius: 12px; padding: 14px; margin-top: 16px; font-size: 14.5px;
-  }
-  .contact p { margin: 0 0 6px; }
-  .contact p:last-child { margin: 0; }
-  .contact .email { font-weight: 600; }
-  .rows { border-top: 1px solid var(--line); }
-  .row {
-    display: grid; grid-template-columns: 40% 1fr; gap: 10px;
-    padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px;
-  }
-  .row dt { color: var(--ink-3); margin: 0; }
-  .row dd { margin: 0; }
-  p { margin: 0 0 10px; }
-  .body p { font-size: 15px; color: var(--ink-2); }
-  a { color: var(--ink); }
-  footer { margin-top: 24px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12px; color: var(--ink-3); }
-  @media (min-width: 700px) {
-    .wrap { padding: 28px 20px 56px; }
-    h1 { font-size: 38px; margin: 20px 0 8px; }
-    .intro { font-size: 18px; }
-    .clips { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-    .card figcaption { font-size: 13px; }
-    .card.open { grid-column: auto; }
-    .card.open video { max-width: none; }
-    .card.open figcaption { max-width: none; }
-    .row { font-size: 16px; }
-    .body p { font-size: 17px; }
+  .frame{position:relative;width:100%;border-radius:16px;overflow:hidden;background:#000;
+    box-shadow:0 30px 80px -40px rgba(0,0,0,.9)}
+  .frame video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;background:#000}
+  .play{position:absolute;inset:0;display:grid;place-items:center;
+    background:linear-gradient(180deg,rgba(0,0,0,.06),rgba(0,0,0,.32));
+    border:0;width:100%;cursor:pointer;transition:opacity .25s ease}
+  .play span{width:74px;height:74px;border-radius:50%;border:1px solid rgba(255,255,255,.55);
+    background:rgba(10,9,8,.35);backdrop-filter:blur(6px);display:grid;place-items:center}
+  .play span::after{content:"";margin-left:5px;border-left:17px solid #fff;
+    border-top:11px solid transparent;border-bottom:11px solid transparent}
+  .play.hide{opacity:0;pointer-events:none}
+  figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:14px;
+    margin-top:15px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+  .idx{font-size:12px;letter-spacing:.2em;color:var(--accent);font-weight:700}
+  .cap{font-size:14.5px;color:var(--dim);text-align:right}
+  footer{padding:34px 0 64px;border-top:1px solid var(--line);margin-top:20px}
+  .cta{font-size:clamp(22px,6vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.1;max-width:22ch}
+  .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+  .links a{color:var(--ink);text-decoration:none;font-size:14px;
+    border:1px solid var(--line);border-radius:100px;padding:11px 18px;transition:.2s}
+  .links a:hover{border-color:var(--accent);color:var(--accent)}
+  .fine{margin-top:26px;color:#6f665f;font-size:12px}
+  @media (min-width:820px){
+    .hero{padding:88px 0 60px;text-align:center}
+    .hero h1,.hero .lede{margin-left:auto;margin-right:auto}
+    .facts{justify-content:center}
+    footer{text-align:center}
+    .cta{margin:0 auto}
+    .links{justify-content:center}
+    figure{margin-bottom:88px}
+    .frame{max-width:520px;margin:0 auto}
+    figcaption{max-width:520px;margin:15px auto 0}
   }
 </style>
 </head>
 <body>
-<div class="wrap">
-
-  <a class="brand" href="../"><span class="mark">C</span> Criative Media</a>
-
-  <h1>Three vertical clips from a short film</h1>
-  <p class="fact">32 seconds each &middot; 1080 &times; 1920 &middot; captions burned in</p>
-  <p class="intro">Cut from a short film I made. Vertical, captions burned in, a hook in the first second. Tap a clip to play it larger.</p>
-
-  <h2>The samples</h2>
-  <div class="clips">
-    <figure class="card">
-      <video controls playsinline preload="none" poster="poster-a.jpg" width="1080" height="1920">
-        <source src="clip-a.mp4" type="video/mp4">
-        <a href="clip-a.mp4">Download clip 1</a>
-      </video>
-      <figcaption><b>Clip 1</b> &mdash; the bag of money, cut on the line.</figcaption>
+<div class="shell">
+  <header>
+    <div class="top">
+      <div class="mark"><div class="dot">C</div><div class="brand">Criative Media</div></div>
+      <div class="meta">Cairo</div>
+    </div>
+  </header>
+  <section class="hero">
+    <h1>Three vertical clips, cut from a <em>short film</em>.</h1>
+    <p class="lede">Long footage in, clips ready to post out. Hook in the first second, captions burned in, framed for Reels, Shorts and TikTok.</p>
+    <div class="facts">
+      <div class="chip">32 seconds each</div>
+      <div class="chip">1080 × 1920</div>
+      <div class="chip">Captions burned in</div>
+    </div>
+  </section>
+  <section class="clips">
+    <figure>
+      <div class="frame">
+        <video id="v1" playsinline preload="none" poster="poster-a.jpg" width="1080" height="1920"><source src="clip-a.mp4" type="video/mp4"></video>
+        <button class="play" data-for="v1" aria-label="Play clip one"><span></span></button>
+      </div>
+      <figcaption><div class="idx">01</div><div class="cap">Cold open</div></figcaption>
     </figure>
-    <figure class="card">
-      <video controls playsinline preload="none" poster="poster-b.jpg" width="1080" height="1920">
-        <source src="clip-b.mp4" type="video/mp4">
-        <a href="clip-b.mp4">Download clip 2</a>
-      </video>
-      <figcaption><b>Clip 2</b> &mdash; a close-up held to the end of the sentence.</figcaption>
+    <figure>
+      <div class="frame">
+        <video id="v2" playsinline preload="none" poster="poster-b.jpg" width="1080" height="1920"><source src="clip-b.mp4" type="video/mp4"></video>
+        <button class="play" data-for="v2" aria-label="Play clip two"><span></span></button>
+      </div>
+      <figcaption><div class="idx">02</div><div class="cap">The turn</div></figcaption>
     </figure>
-    <figure class="card">
-      <video controls playsinline preload="none" poster="poster-c.jpg" width="1080" height="1920">
-        <source src="clip-c.mp4" type="video/mp4">
-        <a href="clip-c.mp4">Download clip 3</a>
-      </video>
-      <figcaption><b>Clip 3</b> &mdash; three people in the room, cut to the hands.</figcaption>
+    <figure>
+      <div class="frame">
+        <video id="v3" playsinline preload="none" poster="poster-c.jpg" width="1080" height="1920"><source src="clip-c.mp4" type="video/mp4"></video>
+        <button class="play" data-for="v3" aria-label="Play clip three"><span></span></button>
+      </div>
+      <figcaption><div class="idx">03</div><div class="cap">The close</div></figcaption>
     </figure>
-  </div>
-
-  <div class="contact">
-    <p>Want clips cut from your own footage? Email <span class="email">criative.media@outlook.com</span> with a link to the episode and the look you want. I will cut one clip from it so you can judge the work on your own footage.</p>
-    <p>WhatsApp <a href="tel:+201093022722">+20 109 302 2722</a></p>
-  </div>
-
-  <h2>What you get</h2>
-  <dl class="rows">
-    <div class="row"><dt>Format</dt><dd>1080 &times; 1920, vertical</dd></div>
-    <div class="row"><dt>Length</dt><dd>32 seconds here; 15 to 90 seconds on request</dd></div>
-    <div class="row"><dt>Captions</dt><dd>Burned in and styled per clip, one or two languages</dd></div>
-    <div class="row"><dt>Hook</dt><dd>A line of text in the first second</dd></div>
-    <div class="row"><dt>Turnaround</dt><dd>48 hours per clip</dd></div>
-    <div class="row"><dt>Delivery</dt><dd>MP4, ready to post</dd></div>
-  </dl>
-
-  <h2>Working together</h2>
-  <div class="body">
-    <p>You send the episode or the raw footage, plus the style you want. I send back the cut clips with captions, ready to post. I take two to four clips a week.</p>
-    <p>The three clips here carry Arabic dialogue with English captions burned in, cut from <em>أنا الشر</em>, a short film I made.</p>
-  </div>
-
-  <footer>Samples cut 8 December 2026. They are my own work, not client work. &copy; Criative Media</footer>
-
+  </section>
+  <footer>
+    <div class="cta">Need your footage cut like this?</div>
+    <div class="links">
+      <a href="mailto:criative.media@outlook.com">criative.media@outlook.com</a>
+      <a href="https://wa.me/201093022722">WhatsApp</a>
+    </div>
+    <div class="fine">Editing for podcasts, coaches and personal brands.</div>
+  </footer>
 </div>
 <script>
-  (function () {
-    var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
-    cards.forEach(function (card) {
-      card.addEventListener('click', function () {
-        var video = card.querySelector('video');
-        var isOpen = card.classList.contains('open');
-        cards.forEach(function (other) {
-          if (other === card) return;
-          other.classList.remove('open');
-          var v = other.querySelector('video');
-          if (v && !v.paused) v.pause();
-        });
-        if (isOpen) {
-          card.classList.remove('open');
-          video.pause();
-          return;
-        }
-        card.classList.add('open');
-        card.scrollIntoView({ block: 'center', behavior: 'smooth' });
-        var p = video.play();
-        if (p && p.catch) p.catch(function () {});
-      });
+  document.querySelectorAll('.play').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var v = document.getElementById(btn.dataset.for);
+      btn.classList.add('hide'); v.controls = true; v.play();
     });
-  })();
+  });
 </script>
 </body>
 </html>
