@@ -3,12 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Criative Media — vertical edits</title>
-<meta name="description" content="Three vertical short-form edits, cut by Criative Media, Cairo.">
+<title>Criative Media — podcast clips, cut to post</title>
+<meta name="description" content="Vertical clips cut from long episodes: hook in the first second, captions burned in, 1080x1920, back in 48 hours. First clip free. 25 USD for one, 65 for three.">
+<meta property="og:title" content="Criative Media — podcast clips, cut to post">
+<meta property="og:description" content="Send one episode, get vertical clips with captions burned in, back in 48 hours. First clip free.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://media4advertising-afk.github.io/criative/clips/">
+<meta property="og:image" content="https://media4advertising-afk.github.io/criative/clips/poster-a.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   :root{
     --ink:#f4efe9; --dim:#9b9089; --line:rgba(244,239,233,.14);
-    --bg:#0a0908; --accent:#e0a75f;
+    --bg:#0a0908; --accent:#e0a75f; --card:#131110;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{-webkit-text-size-adjust:100%}
@@ -24,9 +30,9 @@
   .brand{font-size:11.5px;letter-spacing:.26em;text-transform:uppercase;font-weight:700}
   .meta{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
   .hero{padding:54px 0 44px}
-  h1{font-size:clamp(34px,9.2vw,68px);line-height:.98;letter-spacing:-.035em;font-weight:800;max-width:16ch}
+  h1{font-size:clamp(34px,9.2vw,68px);line-height:.98;letter-spacing:-.035em;font-weight:800;max-width:18ch}
   h1 em{font-style:normal;color:var(--accent)}
-  .lede{margin-top:22px;color:var(--dim);font-size:16.5px;line-height:1.55;max-width:44ch}
+  .lede{margin-top:22px;color:var(--dim);font-size:16.5px;line-height:1.55;max-width:46ch}
   .facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
   .chip{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);
     border:1px solid var(--line);border-radius:100px;padding:7px 13px}
@@ -47,13 +53,36 @@
     margin-top:15px;padding-bottom:16px;border-bottom:1px solid var(--line)}
   .idx{font-size:12px;letter-spacing:.2em;color:var(--accent);font-weight:700}
   .cap{font-size:14.5px;color:var(--dim);text-align:right}
-  footer{padding:34px 0 64px;border-top:1px solid var(--line);margin-top:20px}
-  .cta{font-size:clamp(22px,6vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.1;max-width:22ch}
-  .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+  section.block{padding:44px 0 8px;border-top:1px solid var(--line);margin-top:24px}
+  h2{font-size:clamp(24px,5.6vw,34px);letter-spacing:-.02em;line-height:1.1;margin-bottom:20px}
+  ol.steps{list-style:none;counter-reset:s}
+  ol.steps li{counter-increment:s;position:relative;padding:0 0 20px 46px;color:var(--dim);
+    font-size:16px;line-height:1.5;max-width:52ch}
+  ol.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:28px;height:28px;
+    border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;
+    font-size:13px;color:var(--accent);font-weight:700}
+  ol.steps li b{color:var(--ink);font-weight:600}
+  .tiers{display:grid;gap:12px;margin-bottom:16px}
+  .tier{display:flex;align-items:baseline;justify-content:space-between;gap:14px;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+  .tier .n{font-size:16px;font-weight:600}
+  .tier .n small{display:block;color:var(--dim);font-size:13px;font-weight:400;margin-top:3px}
+  .tier .p{font-size:24px;font-weight:800;color:var(--accent);white-space:nowrap}
+  .free{background:rgba(224,167,95,.08);border:1px solid rgba(224,167,95,.4);border-radius:14px;
+    padding:18px 20px;font-size:15.5px;line-height:1.55;color:#f0e4d3}
+  .free b{color:var(--accent)}
+  dl.faq{max-width:60ch}
+  dl.faq dt{font-weight:600;margin-top:18px;font-size:15.5px}
+  dl.faq dd{color:var(--dim);font-size:15px;line-height:1.55;margin-top:5px}
+  footer{padding:40px 0 64px;border-top:1px solid var(--line);margin-top:36px}
+  .cta{font-size:clamp(22px,6vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.1;max-width:24ch}
+  .btn{display:inline-block;margin-top:22px;background:var(--accent);color:#120d08;
+    text-decoration:none;font-weight:800;font-size:16px;padding:14px 24px;border-radius:100px}
+  .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
   .links a{color:var(--ink);text-decoration:none;font-size:14px;
     border:1px solid var(--line);border-radius:100px;padding:11px 18px;transition:.2s}
   .links a:hover{border-color:var(--accent);color:var(--accent)}
-  .fine{margin-top:26px;color:#6f665f;font-size:12px}
+  .fine{margin-top:26px;color:#6f665f;font-size:12px;line-height:1.6}
   @media (min-width:820px){
     .hero{padding:88px 0 60px;text-align:center}
     .hero h1,.hero .lede{margin-left:auto;margin-right:auto}
@@ -61,11 +90,13 @@
     footer{text-align:center}
     .cta{margin:0 auto}
     .links{justify-content:center}
+    .btn{margin-left:auto;margin-right:auto}
     figure{margin-bottom:88px}
     .frame{max-width:520px;margin:0 auto}
     figcaption{max-width:520px;margin:15px auto 0}
+    .tiers{grid-template-columns:repeat(3,1fr)}
+    .tier{flex-direction:column;align-items:flex-start;gap:10px}
   }
-
   @media (max-width:819px){
     .frame{margin-left:-22px;margin-right:-22px;width:calc(100% + 44px);border-radius:0}
     figcaption{padding:0 22px}
@@ -83,12 +114,13 @@
     </div>
   </header>
   <section class="hero">
-    <h1>Three vertical clips, cut from a <em>short film</em>.</h1>
-    <p class="lede">Long footage in, clips ready to post out. Hook in the first second, captions burned in, framed for Reels, Shorts and TikTok.</p>
+    <h1>Your long episode, cut into clips that <em>get watched</em>.</h1>
+    <p class="lede">Send the footage. I pick the moment, cut it tight, burn the captions in, and hand you vertical clips framed for Reels, Shorts and TikTok. Back in 48 hours, no subscription.</p>
     <div class="facts">
       <div class="chip">32 seconds each</div>
       <div class="chip">1080 × 1920</div>
       <div class="chip">Captions burned in</div>
+      <div class="chip">48-hour turnaround</div>
     </div>
   </section>
   <section class="clips">
@@ -97,30 +129,69 @@
         <video id="v1" playsinline preload="none" poster="poster-a.jpg" width="1080" height="1920"><source src="clip-a.mp4" type="video/mp4"></video>
         <button class="play" data-for="v1" aria-label="Play clip one"><span></span></button>
       </div>
-      <figcaption><div class="idx">01</div><div class="cap">Cold open</div></figcaption>
+      <figcaption><div class="idx">01</div><div class="cap">Cold open, hook in the first second</div></figcaption>
     </figure>
     <figure>
       <div class="frame">
         <video id="v2" playsinline preload="none" poster="poster-b.jpg" width="1080" height="1920"><source src="clip-b.mp4" type="video/mp4"></video>
         <button class="play" data-for="v2" aria-label="Play clip two"><span></span></button>
       </div>
-      <figcaption><div class="idx">02</div><div class="cap">The turn</div></figcaption>
+      <figcaption><div class="idx">02</div><div class="cap">Beat-matched cuts, punch-in on the payoff</div></figcaption>
     </figure>
     <figure>
       <div class="frame">
         <video id="v3" playsinline preload="none" poster="poster-c.jpg" width="1080" height="1920"><source src="clip-c.mp4" type="video/mp4"></video>
         <button class="play" data-for="v3" aria-label="Play clip three"><span></span></button>
       </div>
-      <figcaption><div class="idx">03</div><div class="cap">The close</div></figcaption>
+      <figcaption><div class="idx">03</div><div class="cap">Trimmed to the line that lands</div></figcaption>
     </figure>
   </section>
+
+  <section class="block">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><b>You send the episode.</b> A YouTube link, a Drive or Dropbox folder, or the audio file. One episode is enough to start.</li>
+      <li><b>I find the 30 seconds worth posting.</b> The strongest line, the story beat, the answer that stands alone. Cut tight, captions locked to the words, framed 9:16.</li>
+      <li><b>You get files you can post.</b> MP4 at 1080 × 1920, a caption line and hashtags, within 48 hours of getting the footage. One round of changes is included.</li>
+    </ol>
+  </section>
+
+  <section class="block">
+    <h2>Price</h2>
+    <div class="tiers">
+      <div class="tier"><div class="n">One clip<small>Single post, your pick of episode</small></div><div class="p">$25</div></div>
+      <div class="tier"><div class="n">Three clips<small>Same episode, three moments</small></div><div class="p">$65</div></div>
+      <div class="tier"><div class="n">Weekly show<small>8 clips a month, 2 a week</small></div><div class="p">$200</div></div>
+    </div>
+    <p class="free"><b>The first clip is free.</b> Send one episode and I cut a 30-second clip at no charge. If it is not good enough to post, you owe nothing and we stop there. No card, no sign-up.</p>
+  </section>
+
+  <section class="block">
+    <h2>Straight answers</h2>
+    <dl class="faq">
+      <dt>Who cuts it?</dt>
+      <dd>A two-person studio in Cairo, Egypt. I do the cutting myself, so the person who replies to you is the person editing.</dd>
+      <dt>What footage do you take?</dt>
+      <dd>Podcasts, interviews, coaching calls, webinars, long YouTube videos. If it has talking in it, it can be cut.</dd>
+      <dt>Do you post it for me?</dt>
+      <dd>No. You post from your own account. I hand you the file and the caption.</dd>
+      <dt>Music and rights?</dt>
+      <dd>Original audio only, unless you send a track you have the rights to. Your footage stays yours and is not published or reused by me.</dd>
+      <dt>How fast?</dt>
+      <dd>48 hours from the footage for the first cut, 24 hours for changes. A rush job is possible; say so in your first message.</dd>
+      <dt>How do I pay?</dt>
+      <dd>PayPal or Payoneer, after you have seen the free clip and said yes. Nothing is charged before that.</dd>
+    </dl>
+  </section>
+
   <footer>
-    <div class="cta">Need your footage cut like this?</div>
+    <div class="cta">Send one episode. Get one clip back, free.</div>
+    <a class="btn" href="mailto:criative.media@outlook.com?subject=Free%20clip%20test%20from%20my%20podcast&body=Hi%2C%0A%0AEpisode%20link%3A%20%0AWhat%20the%20show%20is%20about%3A%20%0AHow%20many%20clips%20a%20month%20I%20want%3A%20">Email the episode link</a>
     <div class="links">
       <a href="mailto:criative.media@outlook.com">criative.media@outlook.com</a>
       <a href="https://wa.me/201093022722">WhatsApp</a>
     </div>
-    <div class="fine">Editing for podcasts, coaches and personal brands.</div>
+    <div class="fine">Criative Media, El Remaya, Giza, Egypt. Editing for podcasts, coaches and personal brands.<br>Sample clips above are cut from a short film, to show the cutting and the captions.</div>
   </footer>
 </div>
 <script>
