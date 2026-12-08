@@ -505,13 +505,18 @@
       const tryList=[];
       if(formatPref==='mp4'||formatPref==='auto') tryList.push('video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4');
       tryList.push('video/webm;codecs=vp8,opus','video/webm;codecs=vp8','video/webm');
-      for(const m of tryList){if(MediaRecorder.isTypeSupported(m)){mime=m;break}}
-
-      mediaRecorder=new MediaRecorder(stream,{
-        mimeType:mime,
-        videoBitsPerSecond:settings.bitrate,
-        audioBitsPerSecond:hasAudio?128000:undefined
-      });
+      mediaRecorder=null;
+      for(const m of tryList){
+        if(!MediaRecorder.isTypeSupported(m)) continue;
+        try{
+          mediaRecorder=new MediaRecorder(stream,{mimeType:m,videoBitsPerSecond:settings.bitrate,audioBitsPerSecond:hasAudio?128000:undefined});
+          mime=m; break;
+        }catch(e){mediaRecorder=null}
+      }
+      if(!mediaRecorder){
+        try{mediaRecorder=new MediaRecorder(stream);mime=mediaRecorder.mimeType||'video/webm'}
+        catch(e){throw new Error('المتصفح ده مش قادر يسجّل فيديو. جرّب كروم أو إيدج.')}
+      }
       mediaRecorder.ondataavailable=e=>{if(e.data?.size)recordedChunks.push(e.data)};
 
       const stopped=new Promise((res,rej)=>{
