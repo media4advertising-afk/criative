@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sample clip</title>
+<style>
+  html,body{margin:0;height:100%;background:#0b0b0d;color:#e8e8ea;
+    font:15px/1.4 -apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{min-height:100%;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;gap:14px;padding:16px;box-sizing:border-box}
+  video{max-width:100%;max-height:78vh;border-radius:14px;background:#000}
+  p{margin:0;opacity:.7;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <video id="v" controls playsinline preload="auto"></video>
+  <p id="s">Loading sample…</p>
+</div>
+<script>
+const PARTS = 9;
+const src = i => './emc36-30s.' + String(i).padStart(2, '0') + '.txt';
+(async () => {
+  try {
+    let b64 = '';
+    for (let i = 1; i <= PARTS; i++) {
+      const r = await fetch(src(i));
+      if (!r.ok) throw new Error('part ' + i + ' missing');
+      b64 += await r.text();
+    }
+    b64 = b64.replace(/\s+/g, '');
+    const bin = atob(b64);
+    const u8 = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    document.getElementById('v').src = URL.createObjectURL(new Blob([u8], {type: 'video/mp4'}));
+    document.getElementById('s').textContent = '';
+  } catch (e) {
+    document.getElementById('s').textContent = 'Could not load the sample (' + e.message + ').';
+  }
+})();
+</script>
+</body>
+</html>
